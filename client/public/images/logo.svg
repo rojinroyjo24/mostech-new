@@ -1,0 +1,10 @@
+<svg width="240" height="60" viewBox="0 0 240 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- MOSTECH Official Vector Logo -->
+  <path d="M18 17C13.5 17 10 20.5 10 25V35C10 39.5 13.5 43 18 43C22 43 25.5 38 32 28.5C38.5 38 42 43 46 43C50.5 43 54 39.5 54 35V25C54 20.5 50.5 17 46 17C42 17 38.5 22 32 31.5C25.5 22 22 17 18 17Z" 
+        stroke="#000C3B" 
+        stroke-width="5.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+  <text x="68" y="32" font-family="'Manrope', sans-serif" font-weight="900" font-size="22" fill="#000C3B" letter-spacing="-0.02em">MOSTECH</text>
+  <text x="68" y="44" font-family="'Manrope', sans-serif" font-weight="600" font-size="9" fill="#000C3B" letter-spacing="0.12em">BUSINESS SOLUTIONS</text>
+</svg>
