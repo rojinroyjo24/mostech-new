@@ -32,6 +32,7 @@ import {
   UserRoundCheck,
   Workflow,
   X,
+  Check,
   CheckSquare,
   Sparkles,
   Globe,
@@ -78,56 +79,62 @@ const capabilities = [
 const products = [
   {
     title: "MOSTECH NEXORA",
-    tag: "ERP",
-    tagColor: "bg-blue-500/10 text-blue-600 border-blue-200",
-    topBorder: "#167DFF",
-    iconBg: "bg-blue-50 text-blue-600",
-    description: "Intelligent Enterprise Management Platform",
+    tag: "ERP Ecosystem",
+    category: "Enterprise Resource Planning",
+    gradient: "from-blue-600 to-indigo-600",
+    glowColor: "rgba(37, 99, 235, 0.25)",
+    description: "Intelligent multi-entity financial ledger, automated supply-chain telemetry & predictive demand planning.",
+    features: ["Multi-Entity Ledger", "Real-Time Supply Chain", "Automated Financials"],
     icon: Building2,
   },
   {
     title: "MOSTECH HUVIA",
-    tag: "HRMS",
-    tagColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
-    topBorder: "#10B981",
-    iconBg: "bg-emerald-50 text-emerald-600",
-    description: "Smart Workforce Management Platform",
+    tag: "HRMS Enterprise",
+    category: "Workforce & Talent Cloud",
+    gradient: "from-emerald-600 to-teal-600",
+    glowColor: "rgba(16, 185, 129, 0.25)",
+    description: "AI-assisted clinical and enterprise shift scheduling, regional payroll compliance & performance telemetry.",
+    features: ["AI Shift Scheduling", "GCC Payroll & Tax", "Talent Intelligence"],
     icon: UserRoundCheck,
   },
   {
     title: "PROJECT MANAGEMENT",
-    tag: "COLLABORATION",
-    tagColor: "bg-sky-500/10 text-sky-600 border-sky-200",
-    topBorder: "#0284C7",
-    iconBg: "bg-sky-50 text-sky-600",
-    description: "Plan, track and deliver projects efficiently",
+    tag: "Agile PMO",
+    category: "Collaborative Workspace",
+    gradient: "from-sky-600 to-blue-700",
+    glowColor: "rgba(2, 132, 199, 0.25)",
+    description: "High-velocity delivery engine with live Gantt mapping, cross-squad resource allocation & milestone tracking.",
+    features: ["Interactive Gantt & Kanban", "Resource Heatmaps", "Milestone Automation"],
     icon: ClipboardList,
   },
   {
     title: "TASK MANAGEMENT",
-    tag: "PRODUCTIVITY",
-    tagColor: "bg-amber-500/10 text-amber-600 border-amber-200",
-    topBorder: "#F59E0B",
-    iconBg: "bg-amber-50 text-amber-600",
-    description: "Organize tasks, boost team productivity",
+    tag: "Flow Ops",
+    category: "Execution & Productivity",
+    gradient: "from-amber-500 to-orange-600",
+    glowColor: "rgba(245, 158, 11, 0.25)",
+    description: "Organize mission-critical priorities, track real-time team throughput, and accelerate sprint deliveries.",
+    features: ["SLA & Priority Queues", "Cross-Team Handoffs", "Time & Cost Metrics"],
     icon: CheckSquare,
   },
   {
     title: "WHATSAPP CHATBOT",
-    tag: "AI AUTOMATION",
-    tagColor: "bg-green-500/10 text-green-600 border-green-200",
-    topBorder: "#22C55E",
-    iconBg: "bg-green-50 text-green-600",
-    description: "Automate conversations and customer support",
+    tag: "AI Conversational",
+    category: "Autonomous Client Engagement",
+    gradient: "from-green-600 to-emerald-600",
+    glowColor: "rgba(34, 197, 94, 0.25)",
+    description: "Enterprise WhatsApp bot with multilingual natural language understanding, CRM synchronization & 24/7 self-service.",
+    features: ["Multilingual NLU", "Instant CRM Sync", "Human Escalation Routing"],
     icon: MessageCircle,
   },
   {
     title: "XML / eCTD SOLUTION",
-    tag: "COMPLIANCE",
-    tagColor: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
-    topBorder: "#6366F1",
-    iconBg: "bg-indigo-50 text-indigo-600",
-    description: "Regulatory submissions made simple & compliant",
+    tag: "Regulatory Cloud",
+    category: "Compliance & Submissions",
+    gradient: "from-indigo-600 to-purple-600",
+    glowColor: "rgba(99, 102, 241, 0.25)",
+    description: "Automated electronic common technical document (eCTD) authoring, regulatory validation & lifecycle auditing.",
+    features: ["FDA / EMA Standards", "Secure Dossier Vault", "Full Audit Trails"],
     icon: FileCode2,
   },
 ];
@@ -904,59 +911,83 @@ export default function Home() {
       </section>
 
       {/* =====================================================================
-          5. DIGITAL PRODUCTS SECTION
+          5. DIGITAL PRODUCTS SECTION (MODERN ENTERPRISE SUITE)
           ===================================================================== */}
       <section className="products-section" id="products">
-        <div className="site-shell">
-          <SectionHeading
-            eyebrow="OUR DIGITAL PRODUCTS"
-            title={
-              <>
-                Powerful software built to simplify
-                <br />
-                business, people, projects and productivity.
-              </>
-            }
-            className="centered-heading"
-          />
-
-          <div className="products-grid">
-            {products.map(({ title, tag, tagColor, topBorder, iconBg, description, icon: Icon }) => (
-              <article
-                className="product-card group"
-                key={title}
-                style={{ borderTopColor: topBorder }}
-              >
-                <div className={`product-icon ${iconBg}`}>
-                  <Icon size={20} />
-                </div>
-                {tag && (
-                  <span className={`product-tag px-2 py-0.5 rounded-full border w-fit ${tagColor}`}>
-                    {tag}
-                  </span>
-                )}
-                <h3>{title}</h3>
-                <p className="product-description">{description}</p>
-                <button
-                  type="button"
-                  onClick={() => openContactWithProduct(title)}
-                  className="product-link cursor-pointer"
-                >
-                  <span>Explore {tag || "Product"}</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                </button>
-              </article>
-            ))}
+        <div className="products-bg-glow" aria-hidden="true" />
+        <div className="site-shell relative-z">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 text-[11px] font-bold uppercase tracking-wider mb-3.5 shadow-xs">
+              <Sparkles size={12} className="text-blue-600" />
+              <span>PROPRIETARY ENTERPRISE ECOSYSTEM</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-['Manrope']">
+              Powerful Software Built to <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 bg-clip-text text-transparent">Scale.</span>
+            </h2>
+            <p className="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed max-w-xl mx-auto">
+              Integrated, secure and modular business applications engineered to simplify operations, empower teams, and unlock compound efficiency.
+            </p>
           </div>
 
-          <div className="center-cta mt-8">
+          <div className="products-grid-modern">
+            {products.map((product) => {
+              const Icon = product.icon;
+              return (
+                <article
+                  className="product-card-modern group cursor-pointer"
+                  key={product.title}
+                  onClick={() => openContactWithProduct(product.title)}
+                >
+                  {/* Top Gradient Accent Bar */}
+                  <div className={`product-card-top-bar bg-gradient-to-r ${product.gradient}`} />
+
+                  <div className="product-card-inner">
+                    {/* Header Row: Icon + Badge */}
+                    <div className="flex items-center justify-between gap-3 mb-3.5">
+                      <div className={`product-icon-modern bg-gradient-to-br ${product.gradient} shadow-md`}>
+                        <Icon size={20} className="text-white" />
+                      </div>
+                      <span className="product-tag-modern font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-slate-700">
+                        {product.tag}
+                      </span>
+                    </div>
+
+                    {/* Titles */}
+                    <p className="product-category-text">{product.category}</p>
+                    <h3 className="product-title-text">{product.title}</h3>
+                    <p className="product-desc-text">{product.description}</p>
+
+                    {/* Key Features Pill List */}
+                    <div className="product-features-list">
+                      {product.features.map((feat) => (
+                        <span key={feat} className="product-feature-pill">
+                          <Check size={11} className="text-blue-600 flex-shrink-0" />
+                          <span>{feat}</span>
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Card Action Link */}
+                    <div className="product-card-footer">
+                      <span className="product-explore-text">
+                        <span>Explore Platform</span>
+                        <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="center-cta mt-9">
             <button
               type="button"
               onClick={() => openContactWithProduct("Full Enterprise Suite Demo")}
-              className="cta-button cta-outline cursor-pointer"
+              className="cta-button cta-solid cursor-pointer"
             >
-              <span>View All Products</span>
-              <ArrowRight size={14} />
+              <span>Request Full Suite Demo</span>
+              <ArrowRight size={15} />
             </button>
           </div>
         </div>
