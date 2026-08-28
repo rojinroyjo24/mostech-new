@@ -377,7 +377,7 @@ export default function Home() {
       {/* =====================================================================
           1. STICKY HEADER & MEGA MENU
           ===================================================================== */}
-      <header className={`site-header ${isScrolled ? "scrolled" : ""}`}>
+      <header className={`site-header ${isScrolled || mobileOpen ? "scrolled" : ""}`}>
         <div className="site-shell header-inner">
           <BrandLockup inverse />
 
@@ -547,86 +547,124 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Navigation Drawer Overlay & Content */}
         <AnimatePresence>
           {mobileOpen && (
-            <motion.nav
-              className="mobile-menu"
-              aria-label="Mobile navigation"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22 }}
+            <motion.div
+              className="mobile-drawer-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
             >
-              <div className="site-shell space-y-1">
-                <div className="pb-3 pt-1 border-b border-white/10 mb-2 flex items-center justify-between">
-                  <BrandLockup inverse />
-                </div>
-                <a href="#home" onClick={() => setMobileOpen(false)}>
-                  Home
-                </a>
-                <a href="#technology" onClick={() => setMobileOpen(false)}>
-                  Technology &amp; Capabilities
-                </a>
-
-                {/* Products Accordion on Mobile */}
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
-                    className="w-full flex items-center justify-between py-3 px-4 text-white font-['Manrope'] font-bold text-sm border-b border-white/10 cursor-pointer"
+              <motion.nav
+                className="mobile-drawer-content"
+                initial={{ y: -16, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -16, opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                onClick={(e) => e.stopPropagation()}
+                aria-label="Mobile navigation"
+              >
+                <div className="mobile-nav-links">
+                  <a
+                    href="#home"
+                    onClick={() => setMobileOpen(false)}
+                    className="mobile-nav-item"
                   >
-                    <span>Products &amp; Solutions</span>
-                    <ChevronDown
-                      size={16}
-                      className={`transition-transform ${mobileProductsOpen ? "rotate-180 text-blue-400" : ""}`}
-                    />
-                  </button>
-                  {mobileProductsOpen && (
-                    <div className="pl-4 py-2 space-y-1 bg-slate-900/50">
-                      {productMenu.map(({ title, sub, icon: Icon }) => (
-                        <button
-                          key={title}
-                          type="button"
-                          onClick={() => {
-                            setMobileOpen(false);
-                            openContactWithProduct(title);
-                          }}
-                          className="w-full flex items-center gap-2 py-2 px-3 text-xs text-slate-300 hover:text-white cursor-pointer"
-                        >
-                          <Icon size={14} className="text-blue-400" />
-                          <span>
-                            {title} {sub && `— ${sub}`}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                    <span>Home</span>
+                    <ArrowRight size={14} className="text-blue-400 opacity-60" />
+                  </a>
+
+                  <a
+                    href="#technology"
+                    onClick={() => setMobileOpen(false)}
+                    className="mobile-nav-item"
+                  >
+                    <span>Technology &amp; Capabilities</span>
+                    <ArrowRight size={14} className="text-blue-400 opacity-60" />
+                  </a>
+
+                  {/* Products & Solutions Accordion */}
+                  <div className="mobile-accordion">
+                    <button
+                      type="button"
+                      onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
+                      className="mobile-nav-item mobile-accordion-trigger"
+                    >
+                      <span>Products &amp; Solutions</span>
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 text-blue-400 ${mobileProductsOpen ? "rotate-180 text-cyan-300" : ""}`}
+                      />
+                    </button>
+                    {mobileProductsOpen && (
+                      <div className="mobile-sub-menu">
+                        {productMenu.map(({ title, sub, icon: Icon }) => (
+                          <button
+                            key={title}
+                            type="button"
+                            onClick={() => {
+                              setMobileOpen(false);
+                              openContactWithProduct(title);
+                            }}
+                            className="mobile-sub-item"
+                          >
+                            <Icon size={14} className="text-blue-400" />
+                            <span className="font-semibold text-slate-200">
+                              {title}
+                              {sub && <em className="text-blue-400 ml-1.5 text-[10.5px] not-italic">({sub})</em>}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <a
+                    href="#projects"
+                    onClick={() => setMobileOpen(false)}
+                    className="mobile-nav-item"
+                  >
+                    <span>Projects &amp; Case Studies</span>
+                    <ArrowRight size={14} className="text-blue-400 opacity-60" />
+                  </a>
+
+                  <a
+                    href="#industries"
+                    onClick={() => setMobileOpen(false)}
+                    className="mobile-nav-item"
+                  >
+                    <span>Industries We Empower</span>
+                    <ArrowRight size={14} className="text-blue-400 opacity-60" />
+                  </a>
+
+                  <a
+                    href="#about"
+                    onClick={() => setMobileOpen(false)}
+                    className="mobile-nav-item"
+                  >
+                    <span>Global Network &amp; About</span>
+                    <ArrowRight size={14} className="text-blue-400 opacity-60" />
+                  </a>
+
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        openContactWithProduct("Mobile Consultation");
+                      }}
+                      className="mobile-talk-btn"
+                    >
+                      <span>Let&apos;s Talk</span>
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
                 </div>
-
-                <a href="#projects" onClick={() => setMobileOpen(false)}>
-                  Projects &amp; Case Studies
-                </a>
-                <a href="#industries" onClick={() => setMobileOpen(false)}>
-                  Industries We Empower
-                </a>
-                <a href="#about" onClick={() => setMobileOpen(false)}>
-                  About MOSTECH
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    openContactWithProduct("Mobile Consultation");
-                  }}
-                  className="mobile-menu-cta w-full cursor-pointer"
-                >
-                  <span>Let&apos;s Talk</span>
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-            </motion.nav>
+              </motion.nav>
+            </motion.div>
           )}
         </AnimatePresence>
       </header>
@@ -797,24 +835,25 @@ export default function Home() {
               <h3>AI &amp; Automation</h3>
             </article>
 
-            {/* Featured Software Engineering Card (2x2 Center) */}
+            {/* Featured Software Engineering Card (2x2 Center on Desktop) */}
             <article className="capability-card featured-capability">
-              <div>
-                <Code2 size={32} className="text-blue-400" />
+              <div className="featured-capability-content">
+                <Code2 size={28} className="text-blue-400" />
                 <h3>Software Engineering</h3>
                 <p>Scalable, secure and high-performance software solutions built for the future.</p>
                 <button
                   type="button"
                   onClick={() => openContactWithProduct("Software Engineering Consultation")}
-                  className="inline-flex items-center gap-1.5 text-blue-400 hover:text-cyan-300 font-bold text-xs mt-4 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-blue-400 hover:text-cyan-300 font-bold text-xs mt-3 cursor-pointer"
                 >
                   <span>Explore More</span>
-                  <ArrowRight size={14} />
+                  <ArrowRight size={13} />
                 </button>
               </div>
               <img
                 src={ASSETS.platform}
-                alt="3D isometric software engineering platform illustration"
+                alt="Software Engineering Architecture"
+                className="featured-capability-art"
                 loading="lazy"
               />
             </article>
